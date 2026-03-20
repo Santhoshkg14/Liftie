@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitAI Calorie Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>FitAI Calorie Tracker</h1>
+        <p>Estimate daily calorie needs, track meals, and adapt recommendations with feedback.</p>
+      </header>
+
+      <section class="card">
+        <h2>Profile</h2>
+        <form id="profile-form">
+          <div class="grid">
+            <label>Age
+              <input type="number" id="age" min="13" max="90" required />
+            </label>
+            <label>Sex
+              <select id="sex" required>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+              </select>
+            </label>
+            <label>Height (cm)
+              <input type="number" id="height" min="120" max="240" required />
+            </label>
+            <label>Weight (kg)
+              <input type="number" id="weight" min="30" max="300" step="0.1" required />
+            </label>
+            <label>Activity Level
+              <select id="activity" required>
+                <option value="sedentary">Sedentary</option>
+                <option value="light">Lightly active</option>
+                <option value="moderate" selected>Moderately active</option>
+                <option value="very">Very active</option>
+                <option value="extreme">Extremely active</option>
+              </select>
+            </label>
+            <label>Goal
+              <select id="goal" required>
+                <option value="maintain">Maintain</option>
+                <option value="lose">Lose fat</option>
+                <option value="gain">Gain muscle</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit">Save Profile</button>
+        </form>
+        <p id="recommendation" class="recommendation" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2>Daily Food Log</h2>
+        <form id="meal-form">
+          <div class="grid">
+            <label>Food Item
+              <input type="text" id="foodName" maxlength="80" required />
+            </label>
+            <label>Calories
+              <input type="number" id="foodCalories" min="1" max="3000" required />
+            </label>
+          </div>
+          <button type="submit">Add Meal</button>
+        </form>
+
+        <div class="summary">
+          <p><strong>Total Today:</strong> <span id="todayCalories">0</span> kcal</p>
+          <p><strong>Remaining:</strong> <span id="remainingCalories">0</span> kcal</p>
+        </div>
+
+        <ul id="mealList" class="meal-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>AI Feedback Loop</h2>
+        <p>If your actual results differ from prediction, provide feedback and the model adapts over time.</p>
+        <form id="feedback-form">
+          <div class="grid">
+            <label>Avg calories eaten this week
+              <input type="number" id="weeklyCalories" min="800" max="6000" required />
+            </label>
+            <label>Weight change this week (kg)
+              <input type="number" id="weightChange" step="0.1" min="-3" max="3" required />
+            </label>
+          </div>
+          <button type="submit">Apply Feedback</button>
+        </form>
+        <p id="modelState"></p>
+      </section>
+    </main>
+
+    <template id="meal-item-template">
+      <li class="meal-item">
+        <span class="meal-name"></span>
+        <span class="meal-calories"></span>
+        <button class="danger" type="button">Delete</button>
+      </li>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
